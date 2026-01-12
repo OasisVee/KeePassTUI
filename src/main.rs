@@ -135,6 +135,16 @@ where
                                 KeyCode::Char('d') => {
                                     app.delete_selected_entry()?;
                                 }
+                                KeyCode::Char('v') => {
+                                    // Reveal toggle
+                                    app.reveal_password = !app.reveal_password;
+                                    let msg = if app.reveal_password {
+                                        "Password reveal: ON"
+                                    } else {
+                                        "Password reveal: OFF"
+                                    };
+                                    app.show_toast(msg.to_string(), ratatui::style::Color::Yellow);
+                                }
                                 KeyCode::Esc => {
                                     if !app.search_query.is_empty() {
                                         app.search_query.clear();

@@ -31,7 +31,7 @@ pub struct App {
     pub password: String,
     pub keyfile_path: String,
     pub login_error: Option<String>,
-    pub active_field: usize, // 0: db_path, 1: password, 2: keyfile
+    pub active_field: usize, // 0: password, 1: db_path, 2: keyfile
 
     // Main view state
     pub selected_entry_index: usize,
@@ -46,7 +46,7 @@ pub struct App {
     pub new_entry_url: String,
     pub new_entry_field_index: usize,
 
-    // Settings
+    // Settings / generator
     pub generated_password: String,
 
     // Toasts
@@ -55,6 +55,9 @@ pub struct App {
     // TOTP display
     pub totp_code: Option<String>,
     pub totp_life: Option<u64>,
+
+    // Reveal password toggle
+    pub reveal_password: bool,
 }
 
 impl App {
@@ -84,6 +87,7 @@ impl App {
             toasts: Vec::new(),
             totp_code: None,
             totp_life: None,
+            reveal_password: false,
         })
     }
 
